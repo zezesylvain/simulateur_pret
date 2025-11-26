@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Calcul d'Amortissement</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .summary-box {
+            border-left: 5px solid #0d6efd;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .table thead {
+            background: #0d6efd;
+            color: white;
+        }
+        .table tbody tr:nth-child(even) {
+            background: #f2f6ff;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-4">
+
+    <h2 class="mb-4 text-primary">
+        {% block page_title %}
+            Calcul d'Amortissement
+        {% endblock %}
+    </h2>
+
+    <!-- FORMULAIRE -->
+    <div class="card shadow-sm mb-4">
+        {% block formulaire %}
+
+        {% endblock %}
+    </div>
+
+    {% if resume %}
+    <!-- RÉSUMÉ -->
+    <div class="summary-box mb-4">
+        <h4 class="text-primary">Résumé du prêt</h4>
+
+        <div class="row mt-2">
+            {% for key, value in resume.items %}
+            <div class="col-md-6 mt-2">
+                <strong>{{ key }} :</strong> {{ value }}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="mt-3">
+            <a class="btn btn-success btn-sm" href="{% url 'download_excel' %}">Télécharger Excel</a>
+            <a class="btn btn-danger btn-sm" href="{% url 'download_pdf' %}">Télécharger PDF</a>
+        </div>
+    </div>
+
+    <!-- TABLEAU D’AMORTISSEMENT -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% include 'bank/partials/tableau_amortissement.html' %}
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
